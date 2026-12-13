@@ -101,10 +101,8 @@ public sealed class FileOperationsUtil : IFileOperationsUtil
         foreach (string dir in dirs)
         {
             string fullPath = EnsureWithinDirectory(root, dir);
-            List<string> dirFiles = await _directoryUtil.GetFilesByExtension(fullPath, "", false, cancellationToken);
-            List<string> subDirs = await _directoryUtil.GetAllDirectories(fullPath, cancellationToken);
-
-            if (dirFiles.Count == 0 && subDirs.Count == 0)
+            cancellationToken.ThrowIfCancellationRequested();
+            if (!System.IO.Directory.EnumerateFileSystemEntries(fullPath).Any())
                 await _directoryUtil.Delete(fullPath, cancellationToken);
         }
     }
