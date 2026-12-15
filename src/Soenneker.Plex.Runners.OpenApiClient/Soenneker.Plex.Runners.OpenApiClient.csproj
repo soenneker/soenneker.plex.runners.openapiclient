@@ -27,8 +27,8 @@
         <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
         <PackageReference Include="Soenneker.OpenApi.Fixer" Version="11.0.503" />
         <PackageReference Include="Soenneker.Kiota.Util" Version="11.0.243" />
-        <PackageReference Include="Soenneker.Managers.Runners" Version="11.0.2873" />
-        <PackageReference Include="Soenneker.Utils.File.Download" Version="11.0.1949" />
+        <PackageReference Include="Soenneker.Managers.Runners" Version="11.0.2874" />
+        <PackageReference Include="Soenneker.Utils.File.Download" Version="11.0.1950" />
     </ItemGroup>
     <ItemGroup>
     </ItemGroup>
