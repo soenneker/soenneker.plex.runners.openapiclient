@@ -110,9 +110,9 @@ public sealed class FileOperationsUtil : IFileOperationsUtil
     private static string EnsureWithinDirectory(string root, string path)
     {
         string fullPath = Path.GetFullPath(path);
-        string rootPrefix = Path.EndsInDirectorySeparator(root) ? root : root + Path.DirectorySeparatorChar;
 
-        if (!fullPath.StartsWith(rootPrefix, StringComparison.OrdinalIgnoreCase))
+        if (!fullPath.StartsWith(root, StringComparison.OrdinalIgnoreCase) ||
+            (!Path.EndsInDirectorySeparator(root) && (fullPath.Length == root.Length || fullPath[root.Length] != Path.DirectorySeparatorChar)))
             throw new InvalidOperationException($"Refusing to modify a path outside '{root}'.");
 
         return fullPath;
